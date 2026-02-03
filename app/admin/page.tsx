@@ -4,11 +4,24 @@ import { useSession } from "next-auth/react"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 
+interface Config {
+  configKey: string
+  configValue: string
+}
+
+interface User {
+  id: number
+  name: string
+  email: string
+  role: string
+  enabled: boolean
+}
+
 export default function AdminDashboard() {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const [users, setUsers] = useState([])
-  const [configs, setConfigs] = useState([])
+  const [users, setUsers] = useState<User[]>([])
+  const [configs, setConfigs] = useState<Config[]>([])
   const [inviteEmail, setInviteEmail] = useState("")
 
   useEffect(() => {
@@ -131,7 +144,7 @@ export default function AdminDashboard() {
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-              {users.map((user: any) => (
+              {users.map((user) => (
                 <tr key={user.id}>
                   <td className="px-4 py-3">{user.name}</td>
                   <td className="px-4 py-3">{user.email}</td>
