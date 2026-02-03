@@ -22,13 +22,11 @@ export default function BookingsPage() {
       const token = session?.user?.accessToken;
       const isAdmin = session?.user?.role === "ADMIN" || session?.user?.role === "SUPER_ADMIN";
       
-      let data;
+      let data: Booking[] = [];
       if (isAdmin) {
         data = await cricnetsApi.getAllBookings(token);
       } else if (token) {
         data = await cricnetsApi.getMyBookings(token);
-      } else {
-        data = [];
       }
       setBookings(data);
     } catch (err: unknown) {

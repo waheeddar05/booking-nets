@@ -13,6 +13,7 @@ export interface Booking {
   startTime: string;
   durationMinutes: number;
   ballType: BallType;
+  playerName?: string;
 }
 
 export interface BookingRequest {
